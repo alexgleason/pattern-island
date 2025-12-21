@@ -1,5 +1,15 @@
 import { nip19 } from 'nostr-tools';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import { ArrowLeft, Loader2, User, Home, Calendar, ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { usePattern } from '@/hooks/usePatterns';
+import { useAuthor } from '@/hooks/useAuthor';
+import { genUserName } from '@/lib/genUserName';
+import { PatternCard } from '@/components/PatternCard';
 import NotFound from './NotFound';
 
 export function NIP19Page() {
@@ -16,13 +26,13 @@ export function NIP19Page() {
     return <NotFound />;
   }
 
-  const { type } = decoded;
+  const { type, data } = decoded;
 
   switch (type) {
     case 'npub':
     case 'nprofile':
       // AI agent should implement profile view here
-      return <div>Profile placeholder</div>;
+      return <ProfileView pubkey={type === 'npub' ? data : data.pubkey} />;
 
     case 'note':
       // AI agent should implement note view here
@@ -33,10 +43,132 @@ export function NIP19Page() {
       return <div>Event placeholder</div>;
 
     case 'naddr':
-      // AI agent should implement addressable event view here
-      return <div>Addressable event placeholder</div>;
+      // Handle addressable event (pattern) view
+      if (data.kind === 30587) {
+        return <PatternView author={data.pubkey} identifier={data.identifier} />;
+      }
+      return <NotFound />;
 
     default:
       return <NotFound />;
   }
-} 
+}
+
+function PatternView({ author, identifier }: { author: string; identifier: string }) {
+  const { data: event, isLoading, error } = usePattern(author, identifier);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+        <div className="container mx-auto px-4 py-8 max-w-2xl">
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-8 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Skeleton className="aspect-square w-full" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-2/3" />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !event) {
+    return <NotFound />;
+  }
+
+  const titleTag = event.tags.find(t => t[0] === 'title')?.[1] || 'Untitled Pattern';
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+      <div className="container mx-auto px-4 py-8 max-w-2xl">
+        <div className="mb-6">
+          <Button variant="ghost" asChild>
+            <Link to="/">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Gallery
+            </Link>
+          </Button>
+        </div>
+
+        <div className="space-y-6">
+          <div className="text-center space-y-2">
+            <h1 className="text-3xl font-bold">{titleTag}</h1>
+            <p className="text-muted-foreground">
+              {new Date(event.created_at * 1000).toLocaleDateString()}
+            </p>
+          </div>
+
+          <PatternCard event={event} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProfileView({ pubkey }: { pubkey: string }) {
+  const author = useAuthor(pubkey);
+  const metadata = author.data?.metadata;
+  const displayName = metadata?.name || genUserName(pubkey);
+  const profileImage = metadata?.picture;
+  const about = metadata?.about;
+  const website = metadata?.website;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+      <div className="container mx-auto px-4 py-8 max-w-2xl">
+        <div className="mb-6">
+          <Button variant="ghost" asChild>
+            <Link to="/">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Gallery
+            </Link>
+          </Button>
+        </div>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-4">
+              <Avatar className="h-20 w-20">
+                <AvatarImage src={profileImage} alt={displayName} />
+                <AvatarFallback className="text-2xl">
+                  {displayName[0]?.toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="flex-1">
+                <CardTitle className="text-2xl">{displayName}</CardTitle>
+                {metadata?.nip05 && (
+                  <CardDescription className="flex items-center gap-1 mt-1">
+                    <User className="h-3.5 w-3.5" />
+                    {metadata.nip05}
+                  </CardDescription>
+                )}
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {about && (
+              <p className="text-muted-foreground whitespace-pre-wrap">{about}</p>
+            )}
+
+            {website && (
+              <a
+                href={website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-blue-600 hover:underline"
+              >
+                <ExternalLink className="h-4 w-4" />
+                {website}
+              </a>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
