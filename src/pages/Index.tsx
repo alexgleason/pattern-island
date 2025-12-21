@@ -92,8 +92,9 @@ export default function Index() {
               <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 border-4 border-amber-200/50 dark:border-amber-800/50">
                 <h2 className="text-4xl md:text-6xl font-bold mb-4">
                   <span className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 dark:from-green-400 dark:via-teal-400 dark:to-blue-400 bg-clip-text text-transparent">
-                    Welcome to<br />Pattern Island! 🏝️
-                  </span>
+                    Welcome to<br />Pattern Island!
+                  </span>{' '}
+                  <span className="inline-block">🏝️</span>
                 </h2>
                 <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
                   Share your cozy custom patterns with friends around the world. Upload your designs, discover new creations, and bring your island to life! ✨
