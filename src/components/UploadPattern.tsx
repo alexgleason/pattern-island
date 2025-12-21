@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,19 +17,20 @@ export function UploadPattern() {
   const { user } = useCurrentUser();
   const { mutate: createEvent, isPending } = useNostrPublish();
   const { toast } = useToast();
-  
+  const queryClient = useQueryClient();
+
   const [pattern, setPattern] = useState<ACPattern | null>(null);
-  const [tags, setTags] = useState<string[]>(['animalcrossing']);
-  const [tagInput, setTagInput] = useState('');
-  
+  const [customTitle, setCustomTitle] = useState('');
+
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    
+
     try {
       const parsed = await readPatternFile(file);
       setPattern(parsed);
-      
+      setCustomTitle(parsed.title); // Pre-fill with pattern's title
+
       toast({
         title: 'Pattern loaded',
         description: `${parsed.title} by ${parsed.creator || 'Unknown'}`,
@@ -41,22 +43,10 @@ export function UploadPattern() {
       });
     }
   };
-  
-  const handleAddTag = () => {
-    const tag = tagInput.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-    if (tag && !tags.includes(tag)) {
-      setTags([...tags, tag]);
-      setTagInput('');
-    }
-  };
-  
-  const handleRemoveTag = (tag: string) => {
-    setTags(tags.filter(t => t !== tag));
-  };
-  
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!pattern) {
       toast({
         title: 'Error',
@@ -65,31 +55,36 @@ export function UploadPattern() {
       });
       return;
     }
-    
+
+    if (!customTitle.trim()) {
+      toast({
+        title: 'Error',
+        description: 'Please enter a title for your pattern',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     try {
       const base64Content = patternToBase64(pattern.rawBytes);
       const timestamp = Date.now();
       const identifier = `${timestamp}-${Math.random().toString(36).substr(2, 9)}`;
-      
+
       const eventTags: string[][] = [
         ['d', identifier],
-        ['title', pattern.title],
-        ['game', pattern.game],
-        ['alt', `Animal Crossing pattern: ${pattern.title}`],
+        ['title', customTitle.trim()],
+        ['t', pattern.game], // Use t tag for game type
+        ['alt', `Animal Crossing pattern: ${customTitle.trim()}`],
       ];
-      
+
       if (pattern.creator) {
         eventTags.push(['creator', pattern.creator]);
       }
-      
+
       if (pattern.town) {
         eventTags.push(['town', pattern.town]);
       }
-      
-      tags.forEach(tag => {
-        eventTags.push(['t', tag]);
-      });
-      
+
       createEvent(
         {
           kind: 30587,
@@ -102,11 +97,14 @@ export function UploadPattern() {
               title: 'Pattern published!',
               description: 'Your pattern has been shared to Nostr',
             });
-            
+
+            // Invalidate patterns query to show new pattern
+            queryClient.invalidateQueries({ queryKey: ['patterns'] });
+
             // Reset form
             setPattern(null);
-            setTags(['animalcrossing']);
-            
+            setCustomTitle('');
+
             // Reset file input
             const fileInput = document.getElementById('pattern-file') as HTMLInputElement;
             if (fileInput) fileInput.value = '';
@@ -128,7 +126,7 @@ export function UploadPattern() {
       });
     }
   };
-  
+
   if (!user) {
     return (
       <Card>
@@ -144,7 +142,7 @@ export function UploadPattern() {
       </Card>
     );
   }
-  
+
   return (
     <Card>
       <CardHeader>
@@ -170,12 +168,11 @@ export function UploadPattern() {
               Select a .acnl or .acnh file from your device
             </p>
           </div>
-          
+
           {pattern && (
             <div className="p-4 rounded-lg bg-muted space-y-2">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="font-medium">{pattern.title}</p>
                   <p className="text-sm text-muted-foreground">
                     {pattern.creator && `by ${pattern.creator}`}
                     {pattern.creator && pattern.town && ' • '}
@@ -186,44 +183,18 @@ export function UploadPattern() {
               </div>
             </div>
           )}
-          
+
           <div className="space-y-2">
-            <Label htmlFor="tags">Tags (optional)</Label>
-            <div className="flex gap-2">
-              <Input
-                id="tags"
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleAddTag();
-                  }
-                }}
-                placeholder="Add a tag..."
-              />
-              <Button type="button" variant="secondary" onClick={handleAddTag}>
-                Add
-              </Button>
-            </div>
-            {tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-2">
-                {tags.map((tag) => (
-                  <Badge key={tag} variant="secondary" className="gap-1">
-                    #{tag}
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveTag(tag)}
-                      className="ml-1 hover:text-destructive"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </Badge>
-                ))}
-              </div>
-            )}
+            <Label htmlFor="title">Pattern Title</Label>
+            <Input
+              id="title"
+              value={customTitle}
+              onChange={(e) => setCustomTitle(e.target.value)}
+              placeholder="Enter a title for your pattern..."
+              maxLength={40}
+            />
           </div>
-          
+
           <Button type="submit" disabled={!pattern || isPending} className="w-full">
             <Upload className="h-4 w-4 mr-2" />
             {isPending ? 'Publishing...' : 'Publish Pattern'}

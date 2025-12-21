@@ -84,22 +84,22 @@ function PatternView({ author, identifier }: { author: string; identifier: strin
   const titleTag = event.tags.find(t => t[0] === 'title')?.[1] || 'Untitled Pattern';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-sky-950 dark:via-amber-950 dark:to-green-950">
       <div className="container mx-auto px-4 py-8 max-w-2xl">
         <div className="mb-6">
-          <Button variant="ghost" asChild>
+          <Button variant="ghost" className="hover:bg-amber-100 dark:hover:bg-amber-900" asChild>
             <Link to="/">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Gallery
+              Back to Pattern Island
             </Link>
           </Button>
         </div>
 
         <div className="space-y-6">
-          <div className="text-center space-y-2">
-            <h1 className="text-3xl font-bold">{titleTag}</h1>
-            <p className="text-muted-foreground">
-              {new Date(event.created_at * 1000).toLocaleDateString()}
+          <div className="text-center space-y-2 bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm rounded-2xl p-6 border-2 border-amber-200 dark:border-amber-800 shadow-md">
+            <h1 className="text-3xl font-bold text-green-700 dark:text-green-400">{titleTag}</h1>
+            <p className="text-amber-700 dark:text-amber-400">
+              Shared on {new Date(event.created_at * 1000).toLocaleDateString()} 🌸
             </p>
           </div>
 
@@ -119,28 +119,28 @@ function ProfileView({ pubkey }: { pubkey: string }) {
   const website = metadata?.website;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-sky-950 dark:via-amber-950 dark:to-green-950">
       <div className="container mx-auto px-4 py-8 max-w-2xl">
         <div className="mb-6">
-          <Button variant="ghost" asChild>
+          <Button variant="ghost" className="hover:bg-amber-100 dark:hover:bg-amber-900" asChild>
             <Link to="/">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Gallery
+              Back to Pattern Island
             </Link>
           </Button>
         </div>
 
-        <Card>
-          <CardHeader>
+        <Card className="border-2 border-amber-200 dark:border-amber-800 shadow-lg bg-white/90 dark:bg-gray-950/90">
+          <CardHeader className="bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950 dark:to-teal-950">
             <div className="flex items-center gap-4">
-              <Avatar className="h-20 w-20">
+              <Avatar className="h-20 w-20 border-4 border-white dark:border-gray-800 shadow-md">
                 <AvatarImage src={profileImage} alt={displayName} />
-                <AvatarFallback className="text-2xl">
+                <AvatarFallback className="text-2xl bg-gradient-to-br from-green-200 to-teal-200 dark:from-green-800 dark:to-teal-800">
                   {displayName[0]?.toUpperCase()}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1">
-                <CardTitle className="text-2xl">{displayName}</CardTitle>
+                <CardTitle className="text-2xl text-green-700 dark:text-green-400">{displayName}</CardTitle>
                 {metadata?.nip05 && (
                   <CardDescription className="flex items-center gap-1 mt-1">
                     <User className="h-3.5 w-3.5" />
@@ -150,9 +150,9 @@ function ProfileView({ pubkey }: { pubkey: string }) {
               </div>
             </div>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 pt-6">
             {about && (
-              <p className="text-muted-foreground whitespace-pre-wrap">{about}</p>
+              <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{about}</p>
             )}
 
             {website && (
@@ -160,7 +160,7 @@ function ProfileView({ pubkey }: { pubkey: string }) {
                 href={website}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-blue-600 hover:underline"
+                className="inline-flex items-center gap-2 text-sm text-teal-600 dark:text-teal-400 hover:underline"
               >
                 <ExternalLink className="h-4 w-4" />
                 {website}

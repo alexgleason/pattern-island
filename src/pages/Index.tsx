@@ -32,27 +32,27 @@ export default function Index() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-sky-950 dark:via-amber-950 dark:to-green-950">
       {/* Header */}
-      <header className="border-b bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm sticky top-0 z-10">
+      <header className="border-b border-amber-200/50 dark:border-amber-800/50 bg-white/90 dark:bg-gray-950/90 backdrop-blur-sm sticky top-0 z-10 shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
-                <Palette className="h-6 w-6 text-white" />
+              <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-green-400 via-teal-400 to-blue-400 flex items-center justify-center shadow-md">
+                <Palette className="h-7 w-7 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-green-600 to-blue-600 dark:from-green-400 dark:to-blue-400 bg-clip-text text-transparent">
-                  AC Pattern Share
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 dark:from-green-400 dark:via-teal-400 dark:to-blue-400 bg-clip-text text-transparent">
+                  Pattern Island
                 </h1>
-                <p className="text-sm text-muted-foreground">Share Animal Crossing patterns on Nostr</p>
+                <p className="text-sm text-amber-700 dark:text-amber-400">Share your cozy creations</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
                 <DialogTrigger asChild>
-                  <Button>
+                  <Button className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md">
                     <UploadIcon className="h-4 w-4 mr-2" />
                     Upload Pattern
                   </Button>
@@ -76,32 +76,45 @@ export default function Index() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 via-blue-400/20 to-purple-400/20 dark:from-green-600/20 dark:via-blue-600/20 dark:to-purple-600/20"></div>
-        <div className="container mx-auto px-4 py-16 relative">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-4xl md:text-6xl font-bold">
-              <span className="bg-gradient-to-r from-green-600 via-blue-600 to-purple-600 dark:from-green-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
-                Share Your Creativity
-              </span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Discover and share custom Animal Crossing patterns with the world through Nostr's decentralized network
-            </p>
+        {/* Background Island Image */}
+        <div className="absolute inset-0 opacity-30 dark:opacity-20">
+          <img
+            src="/island-hero.jpeg"
+            alt=""
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-sky-100/60 to-amber-50/80 dark:from-transparent dark:via-sky-950/60 dark:to-amber-950/80"></div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+        <div className="container mx-auto px-4 py-20 md:py-28 relative">
+          <div className="max-w-3xl mx-auto text-center space-y-8">
+            <div className="inline-block">
+              <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-3xl shadow-2xl p-8 md:p-12 border-4 border-amber-200/50 dark:border-amber-800/50">
+                <h2 className="text-4xl md:text-6xl font-bold mb-4">
+                  <span className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 dark:from-green-400 dark:via-teal-400 dark:to-blue-400 bg-clip-text text-transparent">
+                    Welcome to<br />Pattern Island! 🏝️
+                  </span>
+                </h2>
+                <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                  Share your cozy custom patterns with friends around the world. Upload your designs, discover new creations, and bring your island to life! ✨
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
               <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
                 <DialogTrigger asChild>
-                  <Button size="lg" className="min-w-[200px]">
+                  <Button size="lg" className="min-w-[220px] bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-lg text-lg h-14">
                     <UploadIcon className="h-5 w-5 mr-2" />
-                    Upload Your Pattern
+                    Share Your Pattern
                   </Button>
                 </DialogTrigger>
               </Dialog>
 
-              <Button size="lg" variant="outline" className="min-w-[200px]" asChild>
+              <Button size="lg" variant="outline" className="min-w-[220px] border-2 border-amber-300 dark:border-amber-700 hover:bg-amber-50 dark:hover:bg-amber-950 shadow-lg text-lg h-14" asChild>
                 <a href="#browse">
                   <Palette className="h-5 w-5 mr-2" />
-                  Browse Patterns
+                  Browse Gallery
                 </a>
               </Button>
             </div>
@@ -111,7 +124,7 @@ export default function Index() {
 
       {/* Filters */}
       <section id="browse" className="container mx-auto px-4 py-8">
-        <Card>
+        <Card className="border-2 border-amber-200/50 dark:border-amber-800/50 shadow-md bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm">
           <CardContent className="pt-6">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
@@ -120,20 +133,20 @@ export default function Index() {
                     placeholder="Search by tag..."
                     value={searchTag}
                     onChange={(e) => setSearchTag(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 border-amber-200 dark:border-amber-800 focus-visible:ring-teal-500"
                   />
                   <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 </div>
               </div>
 
               <Select value={gameFilter} onValueChange={(value: 'all' | 'acnl' | 'acnh') => setGameFilter(value)}>
-                <SelectTrigger className="w-full sm:w-[200px]">
+                <SelectTrigger className="w-full sm:w-[200px] border-amber-200 dark:border-amber-800">
                   <SelectValue placeholder="Filter by game" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Games</SelectItem>
-                  <SelectItem value="acnl">New Leaf</SelectItem>
-                  <SelectItem value="acnh">New Horizons</SelectItem>
+                  <SelectItem value="all">🌴 All Games</SelectItem>
+                  <SelectItem value="acnl">🍃 New Leaf</SelectItem>
+                  <SelectItem value="acnh">🏝️ New Horizons</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -168,26 +181,26 @@ export default function Index() {
             ))}
           </div>
         ) : (
-          <Card className="border-dashed">
-            <CardContent className="py-12 px-8 text-center">
-              <div className="max-w-sm mx-auto space-y-6">
-                <div className="mx-auto w-16 h-16 rounded-full bg-muted flex items-center justify-center">
-                  <Palette className="h-8 w-8 text-muted-foreground" />
+          <Card className="border-dashed border-2 border-amber-200 dark:border-amber-800 bg-white/60 dark:bg-gray-950/60">
+            <CardContent className="py-16 px-8 text-center">
+              <div className="max-w-md mx-auto space-y-6">
+                <div className="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-green-100 to-teal-100 dark:from-green-900 dark:to-teal-900 flex items-center justify-center border-4 border-amber-200 dark:border-amber-800">
+                  <Palette className="h-10 w-10 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">No patterns found</h3>
-                  <p className="text-muted-foreground">
+                  <h3 className="font-bold text-xl mb-2 text-green-700 dark:text-green-400">No patterns found! 🌸</h3>
+                  <p className="text-gray-600 dark:text-gray-400 text-lg">
                     {searchTag || gameFilter !== 'all'
-                      ? 'Try adjusting your filters or check your relay connections'
-                      : 'Be the first to share a pattern!'}
+                      ? 'Try adjusting your filters or check back later for new designs!'
+                      : 'Be the first villager to share a cozy pattern!'}
                   </p>
                 </div>
                 {!searchTag && gameFilter === 'all' && (
                   <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
                     <DialogTrigger asChild>
-                      <Button>
+                      <Button className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md">
                         <UploadIcon className="h-4 w-4 mr-2" />
-                        Upload Pattern
+                        Share Your Pattern
                       </Button>
                     </DialogTrigger>
                   </Dialog>
@@ -199,11 +212,16 @@ export default function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 py-6 text-center text-sm text-muted-foreground">
-          <p>
-            Powered by Nostr • <a href="https://shakespeare.diy" className="hover:text-foreground underline">Vibed with Shakespeare</a>
-          </p>
+      <footer className="border-t border-amber-200/50 dark:border-amber-800/50 bg-gradient-to-b from-white/90 to-amber-50/90 dark:from-gray-950/90 dark:to-amber-950/90 backdrop-blur-sm mt-16">
+        <div className="container mx-auto px-4 py-8 text-center">
+          <div className="space-y-3">
+            <p className="text-amber-800 dark:text-amber-300 font-medium">
+              🌴 Made with love for the Animal Crossing community 💚
+            </p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">
+              Powered by Nostr • <a href="https://shakespeare.diy" className="text-teal-600 dark:text-teal-400 hover:underline">Vibed with Shakespeare</a>
+            </p>
+          </div>
         </div>
       </footer>
     </div>

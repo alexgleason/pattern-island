@@ -21,10 +21,9 @@ This is an addressable event using the `d` tag as identifier.
   "tags": [
     ["d", "<unique-identifier>"],
     ["title", "<pattern-title>"],
-    ["game", "<acnl|acnh>"],
+    ["t", "<acnl|acnh>"],
     ["creator", "<original-creator-name>"],
     ["town", "<town-name>"],
-    ["t", "animalcrossing"],
     ["alt", "Animal Crossing pattern: <pattern-title>"]
   ],
   // ...other fields
@@ -35,10 +34,9 @@ This is an addressable event using the `d` tag as identifier.
 
 - `d` (required): Unique identifier for this pattern. Recommended format: `<timestamp>-<random>`
 - `title` (required): The pattern's title/name
-- `game` (required): Game version - either `acnl` (Animal Crossing: New Leaf) or `acnh` (Animal Crossing: New Horizons)
+- `t` (required): Must include game version tag - either `acnl` (Animal Crossing: New Leaf) or `acnh` (Animal Crossing: New Horizons). Additional tags can be used for categorization.
 - `creator` (optional): Original creator name stored in the pattern file
 - `town` (optional): Town/island name stored in the pattern file
-- `t` (recommended): Hashtags for categorization, should include "animalcrossing"
 - `alt` (required): Human-readable description of the event per NIP-31
 
 ### Content
@@ -118,7 +116,7 @@ Filter by game version:
 ```json
 {
   "kinds": [30587],
-  "#game": ["acnl"],
+  "#t": ["acnl"],
   "limit": 50
 }
 ```
@@ -166,12 +164,9 @@ This NIP enables:
   "tags": [
     ["d", "1703174400-abc123"],
     ["title", "Game Boy NookPhone"],
-    ["game", "acnl"],
+    ["t", "acnl"],
     ["creator", "David"],
     ["town", "Shmorple"],
-    ["t", "animalcrossing"],
-    ["t", "gameboy"],
-    ["t", "pixel"],
     ["alt", "Animal Crossing pattern: Game Boy NookPhone"]
   ],
   "id": "...",
