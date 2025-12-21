@@ -22,12 +22,11 @@ export default function Index() {
       { property: 'og:type', content: 'website' },
     ],
   });
-  const [gameFilter, setGameFilter] = useState<'all' | 'acnl' | 'acnh'>('all');
   const [searchTag, setSearchTag] = useState('');
   const [uploadOpen, setUploadOpen] = useState(false);
 
   const { data: patterns, isLoading } = usePatterns({
-    game: gameFilter === 'all' ? undefined : gameFilter,
+    game: 'acnl', // Only ACNL patterns are supported
     tags: searchTag ? [searchTag.toLowerCase()] : undefined,
   });
 
@@ -123,33 +122,18 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Filters */}
+      {/* Search */}
       <section id="browse" className="container mx-auto px-4 py-8">
         <Card className="border-2 border-amber-200/50 dark:border-amber-800/50 shadow-md bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm">
           <CardContent className="pt-6">
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Input
-                    placeholder="Search by tag..."
-                    value={searchTag}
-                    onChange={(e) => setSearchTag(e.target.value)}
-                    className="pl-10 border-amber-200 dark:border-amber-800 focus-visible:ring-teal-500"
-                  />
-                  <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                </div>
-              </div>
-
-              <Select value={gameFilter} onValueChange={(value: 'all' | 'acnl' | 'acnh') => setGameFilter(value)}>
-                <SelectTrigger className="w-full sm:w-[200px] border-amber-200 dark:border-amber-800">
-                  <SelectValue placeholder="Filter by game" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">🌴 All Games</SelectItem>
-                  <SelectItem value="acnl">🍃 New Leaf</SelectItem>
-                  <SelectItem value="acnh">🏝️ New Horizons</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="relative">
+              <Input
+                placeholder="Search by tag..."
+                value={searchTag}
+                onChange={(e) => setSearchTag(e.target.value)}
+                className="pl-10 border-amber-200 dark:border-amber-800 focus-visible:ring-teal-500"
+              />
+              <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             </div>
           </CardContent>
         </Card>
@@ -191,12 +175,12 @@ export default function Index() {
                 <div>
                   <h3 className="font-bold text-xl mb-2 text-green-700 dark:text-green-400">No patterns found! 🌸</h3>
                   <p className="text-gray-600 dark:text-gray-400 text-lg">
-                    {searchTag || gameFilter !== 'all'
-                      ? 'Try adjusting your filters or check back later for new designs!'
+                    {searchTag
+                      ? 'Try adjusting your search or check back later for new designs!'
                       : 'Be the first villager to share a cozy pattern!'}
                   </p>
                 </div>
-                {!searchTag && gameFilter === 'all' && (
+                {!searchTag && (
                   <Dialog open={uploadOpen} onOpenChange={setUploadOpen}>
                     <DialogTrigger asChild>
                       <Button className="bg-gradient-to-r from-green-500 to-teal-500 hover:from-green-600 hover:to-teal-600 shadow-md">

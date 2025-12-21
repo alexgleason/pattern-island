@@ -28,16 +28,15 @@ export function PatternCard({ event }: PatternCardProps) {
   const creatorTag = event.tags.find(t => t[0] === 'creator')?.[1];
   const townTag = event.tags.find(t => t[0] === 'town')?.[1];
 
-  // Get game type from t tags
+  // Get game type from t tags (only ACNL is supported)
   const tTags = event.tags.filter(t => t[0] === 't').map(t => t[1]);
-  const gameTag = (tTags.find(tag => tag === 'acnl' || tag === 'acnh') || 'acnl') as 'acnl' | 'acnh';
-  const hashTags = tTags.filter(tag => tag !== 'acnl' && tag !== 'acnh');
+  const hashTags = tTags.filter(tag => tag !== 'acnl');
 
   // Parse and render pattern
   useEffect(() => {
     try {
       const bytes = base64ToPattern(event.content);
-      const parsed = parseACPattern(bytes, gameTag);
+      const parsed = parseACPattern(bytes);
       setPattern(parsed);
 
       // Render to canvas
@@ -47,7 +46,7 @@ export function PatternCard({ event }: PatternCardProps) {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to parse pattern');
     }
-  }, [event.content, gameTag]);
+  }, [event.content]);
 
   const handleDownload = () => {
     if (pattern) {
@@ -95,7 +94,7 @@ export function PatternCard({ event }: PatternCardProps) {
             </CardDescription>
           </div>
           <Badge variant="secondary" className="ml-2 bg-amber-100 dark:bg-amber-900 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700">
-            {gameTag === 'acnl' ? '🍃 NL' : '🏝️ NH'}
+            🍃 New Leaf
           </Badge>
         </div>
       </CardHeader>

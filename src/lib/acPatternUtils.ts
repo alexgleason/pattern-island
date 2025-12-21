@@ -9,7 +9,7 @@ export interface ACPattern {
   title: string;
   creator: string;
   town: string;
-  game: 'acnl' | 'acnh';
+  game: 'acnl';
   palette: string[]; // 15 RGB colors as hex strings
   pixels: number[][]; // 32x32 grid of color indices (0-14)
   rawBytes: Uint8Array;
@@ -140,13 +140,9 @@ function parseACNLPixels(bytes: Uint8Array): number[][] {
 }
 
 /**
- * Parse an Animal Crossing pattern file
+ * Parse an Animal Crossing: New Leaf pattern file
  */
-export function parseACPattern(bytes: Uint8Array, game: 'acnl' | 'acnh' = 'acnl'): ACPattern {
-  if (game === 'acnh') {
-    throw new Error('ACNH format not yet fully implemented');
-  }
-
+export function parseACPattern(bytes: Uint8Array): ACPattern {
   // Validate file size
   if (bytes.length !== 620) {
     throw new Error(`Invalid ACNL file size: ${bytes.length} bytes (expected 620)`);
@@ -165,7 +161,7 @@ export function parseACPattern(bytes: Uint8Array, game: 'acnl' | 'acnh' = 'acnl'
     title,
     creator,
     town,
-    game,
+    game: 'acnl',
     palette,
     pixels,
     rawBytes: bytes,
@@ -257,7 +253,7 @@ export function downloadPattern(pattern: ACPattern, filename?: string): void {
 }
 
 /**
- * Read pattern file from File input
+ * Read ACNL pattern file from File input
  */
 export async function readPatternFile(file: File): Promise<ACPattern> {
   return new Promise((resolve, reject) => {
@@ -268,10 +264,7 @@ export async function readPatternFile(file: File): Promise<ACPattern> {
         const arrayBuffer = e.target?.result as ArrayBuffer;
         const bytes = new Uint8Array(arrayBuffer);
 
-        // Determine game type from file extension
-        const game = file.name.toLowerCase().endsWith('.acnh') ? 'acnh' : 'acnl';
-
-        const pattern = parseACPattern(bytes, game);
+        const pattern = parseACPattern(bytes);
         resolve(pattern);
       } catch (error) {
         reject(error);

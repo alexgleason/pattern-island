@@ -1,12 +1,11 @@
 # Pattern Island
 
-Share Animal Crossing: New Leaf and New Horizons custom patterns on Nostr.
+Share Animal Crossing: New Leaf custom patterns on Nostr.
 
 ## Features
 
-- 🎨 **Upload & Share**: Share your custom .acnl and .acnh pattern files
+- 🎨 **Upload & Share**: Share your custom .acnl pattern files
 - 🔍 **Browse Patterns**: Discover patterns shared by the community
-- 🎮 **Game Filtering**: Filter by New Leaf or New Horizons
 - 🏷️ **Tag System**: Categorize and search patterns by tags
 - 📥 **Download**: Download patterns to use in your game
 - 🔐 **Decentralized**: Built on Nostr for censorship-resistant sharing
@@ -25,7 +24,6 @@ Pattern Island uses a custom Nostr protocol (kind 30587) to store and share Anim
 
 ### Supported Files
 - `.acnl` - Animal Crossing: New Leaf patterns (620 bytes)
-- `.acnh` - Animal Crossing: New Horizons patterns (coming soon)
 
 ### File Structure
 ACNL patterns contain:
@@ -126,7 +124,6 @@ This project uses a custom Nostr protocol. To contribute:
 
 ## Future Enhancements
 
-- [ ] Full ACNH format support
 - [ ] Pattern editor integration
 - [ ] User galleries and collections
 - [ ] Pattern search improvements

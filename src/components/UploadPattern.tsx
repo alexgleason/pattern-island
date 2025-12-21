@@ -73,8 +73,8 @@ export function UploadPattern() {
       const eventTags: string[][] = [
         ['d', identifier],
         ['title', customTitle.trim()],
-        ['t', pattern.game], // Use t tag for game type
-        ['alt', `Animal Crossing pattern: ${customTitle.trim()}`],
+        ['t', 'acnl'], // ACNL game type
+        ['alt', `Animal Crossing: New Leaf pattern: ${customTitle.trim()}`],
       ];
 
       if (pattern.creator) {
@@ -148,7 +148,7 @@ export function UploadPattern() {
       <CardHeader>
         <CardTitle>Upload Pattern</CardTitle>
         <CardDescription>
-          Share your Animal Crossing: New Leaf (.acnl) or New Horizons (.acnh) pattern
+          Share your Animal Crossing: New Leaf (.acnl) pattern
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -159,13 +159,13 @@ export function UploadPattern() {
               <Input
                 id="pattern-file"
                 type="file"
-                accept=".acnl,.acnh"
+                accept=".acnl"
                 onChange={handleFileSelect}
                 className="flex-1"
               />
             </div>
             <p className="text-sm text-muted-foreground">
-              Select a .acnl or .acnh file from your device
+              Select a .acnl file from your device
             </p>
           </div>
 

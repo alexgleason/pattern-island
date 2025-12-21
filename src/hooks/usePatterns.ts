@@ -3,7 +3,7 @@ import { useNostr } from '@nostrify/react';
 import type { NostrEvent } from '@nostrify/nostrify';
 
 export interface PatternFilter {
-  game?: 'acnl' | 'acnh';
+  game?: 'acnl';
   author?: string;
   tags?: string[];
   limit?: number;
@@ -18,9 +18,9 @@ function validatePatternEvent(event: NostrEvent): boolean {
   const dTag = event.tags.find(([name]) => name === 'd')?.[1];
   const titleTag = event.tags.find(([name]) => name === 'title')?.[1];
 
-  // Check for game type in t tags
+  // Check for ACNL game type in t tags
   const tTags = event.tags.filter(([name]) => name === 't').map(([, value]) => value);
-  const hasGameTag = tTags.some(tag => tag === 'acnl' || tag === 'acnh');
+  const hasGameTag = tTags.includes('acnl');
 
   if (!dTag || !titleTag || !hasGameTag) return false;
   if (!event.content || event.content.length === 0) return false;
