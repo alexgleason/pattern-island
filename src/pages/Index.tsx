@@ -14,10 +14,10 @@ import { LoginArea } from '@/components/auth/LoginArea';
 
 export default function Index() {
   useHead({
-    title: 'AC Pattern Share - Share Animal Crossing Patterns on Nostr',
+    title: 'Pattern Island - Share Animal Crossing Patterns on Nostr',
     meta: [
       { name: 'description', content: 'Discover and share custom Animal Crossing patterns with the world through Nostr\'s decentralized network' },
-      { property: 'og:title', content: 'AC Pattern Share' },
+      { property: 'og:title', content: 'Pattern Island' },
       { property: 'og:description', content: 'Share Animal Crossing patterns on Nostr' },
       { property: 'og:type', content: 'website' },
     ],

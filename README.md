@@ -1,4 +1,4 @@
-# AC Pattern Share
+# Pattern Island
 
 Share Animal Crossing: New Leaf and New Horizons custom patterns on Nostr.
 
@@ -14,7 +14,7 @@ Share Animal Crossing: New Leaf and New Horizons custom patterns on Nostr.
 
 ## How It Works
 
-AC Pattern Share uses a custom Nostr protocol (kind 30587) to store and share Animal Crossing patterns. Pattern files are:
+Pattern Island uses a custom Nostr protocol (kind 30587) to store and share Animal Crossing patterns. Pattern files are:
 
 1. Base64 encoded and stored in the event content
 2. Tagged with metadata (title, game version, creator, tags)
